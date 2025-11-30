@@ -1,0 +1,1850 @@
+:root {
+    --team-red: #8B0000;
+    --team-yellow: #FFD700;
+    --team-gray: #C0C0C0;
+    --field-green: #2B4B2B;
+    --light-gray: #f8f9fa;
+    --team-green: #2B4C3F;
+    --team-gold: #FFD700;
+    --light-green: #3a6754;
+    --dark-green: #1a3327;
+    --success-green: #28a745;
+    --danger-red: #dc3545;
+    --warning-amber: #ffc107;
+    --border-radius: 12px;
+    --box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+}
+
+body {
+    background-color: var(--field-green);
+    min-height: 100vh;
+}
+
+.availability-container {
+    display: flex;
+    flex-direction: row !important;
+    gap: 20px;
+    padding: 20px;
+    margin: 0 auto;
+    width: 100%;
+    max-width: 1400px;
+}
+
+.availability-column {
+    flex: 0 0 35%;
+}
+
+.availability-column:nth-child(1),
+.availability-column:nth-child(2) {
+    flex: 0 0 35%;
+}
+
+.availability-column:nth-child(3) {
+    flex: 0 0 22%;
+    margin-left: auto;
+    margin-right: 20px;
+}
+
+.unavailable-players,
+.available-players,
+.selected-squad {
+    background-color: white;
+    padding: 20px;
+    border-radius: 12px;
+    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.05);
+    height: 100%;
+    width: 100%;
+    margin: 0;
+    display: flex;
+    flex-direction: column;
+}
+
+.unavailable-players h5,
+.available-players h5 {
+    font-size: 1.1rem;
+    font-weight: 600;
+    margin-bottom: 15px;
+    padding-bottom: 8px;
+}
+
+.unavailable-players {
+    border: 2px solid var(--team-red);
+    background-color: rgba(139, 0, 0, 0.02);
+}
+
+.unavailable-players h5 {
+    color: var(--team-red);
+    font-size: 1.3rem;
+    font-weight: 600;
+    margin-bottom: 20px;
+    padding-bottom: 10px;
+    border-bottom: 2px solid rgba(139, 0, 0, 0.1);
+}
+
+.available-players {
+    border: 2px solid var(--team-green);
+    background-color: rgba(43, 75, 43, 0.02);
+}
+
+.available-players h5 {
+    color: var(--team-green);
+    font-size: 1.3rem;
+    font-weight: 600;
+    margin-bottom: 20px;
+    padding-bottom: 10px;
+    border-bottom: 2px solid rgba(43, 75, 43, 0.1);
+}
+
+.available-players h5,
+.available-players .availability-section h5 {
+    color: var(--team-green) !important;
+    font-size: 1.2rem;
+    margin-bottom: 15px;
+}
+
+.available-players .player-item {
+    color: #333;
+}
+
+.player-list {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+}
+
+.player-item {
+    display: flex;
+    flex-direction: column;
+    padding: 12px 15px;
+    background: var(--light-gray);
+    border-radius: 8px;
+    margin-bottom: 8px;
+    cursor: pointer;
+    transition: all 0.2s ease;
+    position: relative;
+}
+
+.player-name {
+    font-weight: 500;
+    color: #333;
+}
+
+.games-played {
+    font-size: 0.85rem;
+    color: #666;
+    margin-top: 2px;
+}
+
+.click-hint {
+    position: absolute;
+    right: 12px;
+    top: 50%;
+    transform: translateY(-50%);
+    font-size: 0.8rem;
+    color: #999;
+    opacity: 0;
+    transition: opacity 0.2s ease;
+}
+
+.player-item:hover {
+    background: #e9ecef;
+}
+
+.player-item:hover .click-hint {
+    opacity: 1;
+}
+
+.player-selected {
+    background: var(--team-green);
+    color: white;
+}
+
+.player-selected .player-name {
+    color: white;
+}
+
+.player-selected .games-played {
+    color: rgba(255, 255, 255, 0.8);
+}
+
+.player-selected:hover {
+    background: var(--light-green);
+}
+
+.player-selected .click-hint {
+    display: none;
+}
+
+.selected-squad-item {
+    background-color: rgba(43, 75, 43, 0.05);
+    border: 1px solid rgba(43, 75, 43, 0.1);
+    margin-bottom: 8px;
+    display: flex;
+    align-items: center;
+    padding: 8px 12px;
+    transition: all 0.2s ease;
+}
+
+.selected-squad-item:hover {
+    background-color: rgba(43, 75, 43, 0.1);
+}
+
+.player-number {
+    min-width: 24px;
+    height: 24px;
+    background-color: var(--team-green);
+    color: white;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 0.8rem;
+    font-weight: bold;
+    margin-right: 12px;
+}
+
+.player-controls {
+    display: flex;
+    align-items: center;
+    gap: 4px;
+}
+
+.move-btn {
+    background: none;
+    border: none;
+    color: var(--team-green);
+    font-size: 1.2rem;
+    cursor: pointer;
+    padding: 0 4px;
+    opacity: 0.7;
+    transition: all 0.2s ease;
+    line-height: 1;
+}
+
+.move-btn:hover {
+    opacity: 1;
+    transform: scale(1.2);
+}
+
+.remove-player {
+    background: none;
+    border: none;
+    color: var(--team-red);
+    font-size: 1.2rem;
+    cursor: pointer;
+    padding: 0 4px;
+    opacity: 0.7;
+    transition: all 0.2s ease;
+    margin-left: 4px;
+}
+
+.remove-player:hover {
+    opacity: 1;
+    transform: scale(1.2);
+}
+
+.selected-squad {
+    background-color: white;
+    padding: 20px;
+    border-radius: 12px;
+    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.05);
+    height: auto;
+    min-height: 300px;
+    display: flex;
+    flex-direction: column;
+}
+
+.squad-count {
+    margin-top: auto;
+    padding-top: 15px;
+    border-top: 1px solid rgba(0, 0, 0, 0.1);
+    color: var(--team-green);
+    font-weight: 500;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+/* Fixture Cards Container */
+.fixture-cards-container {
+    display: flex;
+    gap: 20px;
+    flex-wrap: wrap;
+    margin-top: 20px;
+}
+
+/* Individual Fixture Card */
+.fixture-card {
+    background: white;
+    border: 2px solid var(--team-yellow);
+    border-radius: 12px;
+    padding: 20px;
+    min-width: 250px;
+    cursor: pointer;
+    transition: all 0.3s ease;
+}
+
+.fixture-card:hover {
+    border-color: var(--team-green);
+    transform: translateY(-2px);
+    box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+}
+
+.fixture-date {
+    color: var(--team-red);
+    font-size: 1.2rem;
+    font-weight: bold;
+    margin-bottom: 10px;
+}
+
+.fixture-details {
+    margin-top: 5px;
+    color: #333;
+}
+
+/* Add New Fixture Button */
+.add-fixture-btn {
+    background-color: var(--team-red);
+    color: white;
+    border: 2px solid var(--team-yellow);
+    padding: 10px 20px;
+    border-radius: 8px;
+    font-weight: 500;
+    transition: all 0.3s ease;
+    box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+}
+
+.add-fixture-btn:hover {
+    background-color: #6B0000;
+    transform: translateY(-2px);
+}
+
+/* Fixtures Row Styling */
+.fixtures-container {
+    width: 100%;
+    overflow: hidden;
+    margin: 20px 0;
+}
+
+.fixtures-scroll {
+    display: flex;
+    gap: 20px;
+    overflow-x: auto;
+    padding: 20px 0;
+    scroll-behavior: smooth;
+}
+
+/* Hide scrollbar but keep functionality */
+.fixtures-scroll::-webkit-scrollbar {
+    height: 8px;
+}
+
+.fixtures-scroll::-webkit-scrollbar-track {
+    background: #f1f1f1;
+    border-radius: 4px;
+}
+
+.fixtures-scroll::-webkit-scrollbar-thumb {
+    background: #888;
+    border-radius: 4px;
+}
+
+/* Fixture Card Styling */
+.fixture-card {
+    min-width: 300px;
+    padding: 20px;
+    border: 1px solid #e0e0e0;
+    border-radius: 12px;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    background: white;
+    box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+}
+
+.fixture-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+}
+
+.fixture-date {
+    font-size: 1.4rem;
+    font-weight: bold;
+    color: #2c3e50;
+    margin-bottom: 10px;
+}
+
+.fixture-team {
+    font-size: 1.2rem;
+    color: #34495e;
+    margin: 10px 0;
+}
+
+.fixture-time {
+    font-size: 1.1rem;
+    color: #7f8c8d;
+    margin: 5px 0;
+}
+
+.fixture-location {
+    font-size: 1rem;
+    color: #95a5a6;
+    margin-top: 5px;
+}
+
+/* Match Details Section */
+.match-details-section {
+    background: white;
+    border-radius: 12px;
+    padding: 20px;
+    margin: 20px 0;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+    display: none;
+    width: 100%;
+}
+
+.season-details .match-details-section {
+    margin-top: 20px;
+    background: white;
+    border: 1px solid #eee;
+}
+
+.match-details-section.visible {
+    display: block;
+    animation: fadeIn 0.3s ease-in-out;
+}
+
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+        transform: translateY(-10px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.fixture-details-card {
+    padding: 20px;
+    background: white;
+    border: 1px solid #eee;
+    border-radius: 12px;
+}
+
+.details-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    margin-bottom: 20px;
+    padding-bottom: 15px;
+    border-bottom: 1px solid #eee;
+}
+
+.header-content {
+    flex: 1;
+}
+
+.header-content h3 {
+    color: var(--team-green);
+    margin: 0 0 10px 0;
+    font-size: 1.4rem;
+    font-weight: 600;
+}
+
+.match-meta {
+    display: flex;
+    gap: 20px;
+    color: #666;
+}
+
+.meta-item {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 0.95rem;
+}
+
+.meta-icon {
+    color: var(--team-green);
+}
+
+.squad-stats {
+    display: flex;
+    gap: 15px;
+}
+
+.stat-pill {
+    background: #f8f9fa;
+    padding: 8px 15px;
+    border-radius: 20px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    min-width: 100px;
+}
+
+.stat-pill .stat-label {
+    font-size: 0.8rem;
+    color: #666;
+}
+
+.stat-pill .stat-value {
+    font-size: 1.2rem;
+    color: var(--team-green);
+    font-weight: 600;
+    margin-top: 2px;
+}
+
+.details-content {
+    margin-top: 20px;
+}
+
+.players-grid-container {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 20px;
+    margin-top: 20px;
+}
+
+.players-column {
+    background: #f8f9fa;
+    border-radius: 12px;
+    padding: 15px;
+    min-height: 300px;
+    display: flex;
+    flex-direction: column;
+}
+
+.column-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 15px;
+    padding-bottom: 10px;
+    border-bottom: 1px solid #eee;
+}
+
+.column-header h4 {
+    color: var(--team-green);
+    margin: 0;
+    font-size: 1.1rem;
+    font-weight: 600;
+}
+
+.count-badge {
+    background: var(--team-green);
+    color: white;
+    padding: 2px 8px;
+    border-radius: 12px;
+    font-size: 0.8rem;
+    font-weight: 500;
+}
+
+.players-list {
+    flex: 1;
+    overflow-y: auto;
+    padding-right: 5px;
+}
+
+.players-list::-webkit-scrollbar {
+    width: 4px;
+}
+
+.players-list::-webkit-scrollbar-track {
+    background: #f1f1f1;
+}
+
+.players-list::-webkit-scrollbar-thumb {
+    background: #ccc;
+    border-radius: 4px;
+}
+
+.player-item {
+    background: white;
+    padding: 10px 15px;
+    border-radius: 8px;
+    margin-bottom: 8px;
+    font-size: 0.95rem;
+    color: #444;
+    cursor: pointer;
+    position: relative;
+    transition: all 0.2s ease;
+}
+
+.player-item:last-child {
+    margin-bottom: 0;
+}
+
+.player-item:hover {
+    background: #f0f0f0;
+    transform: translateY(-1px);
+}
+
+.player-item.player-selected {
+    background: var(--team-green);
+    color: white;
+}
+
+.click-hint {
+    position: absolute;
+    right: 10px;
+    color: #999;
+    font-size: 0.8rem;
+    opacity: 0;
+    transition: opacity 0.2s ease;
+}
+
+.player-item:hover .click-hint {
+    opacity: 1;
+}
+
+.selected-player-item {
+    background: white;
+    padding: 10px 15px;
+    border-radius: 8px;
+    margin-bottom: 8px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.player-number {
+    background: var(--team-green);
+    color: white;
+    width: 24px;
+    height: 24px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 0.8rem;
+    font-weight: 600;
+}
+
+.player-controls {
+    margin-left: auto;
+    display: flex;
+    gap: 5px;
+}
+
+.move-btn, .remove-btn {
+    background: none;
+    border: none;
+    padding: 4px;
+    cursor: pointer;
+    opacity: 0.6;
+    transition: all 0.2s ease;
+    color: #666;
+}
+
+.move-btn:hover {
+    opacity: 1;
+    color: var(--team-green);
+}
+
+.remove-btn:hover {
+    opacity: 1;
+    color: var(--danger-red);
+}
+
+.squad-actions {
+    margin-top: 15px;
+    text-align: right;
+}
+
+.last-updated {
+    font-size: 0.85rem;
+    color: #666;
+    margin-bottom: 10px;
+}
+
+.save-squad-btn {
+    background: var(--team-green);
+    color: white;
+    border: none;
+    padding: 8px 20px;
+    border-radius: 8px;
+    font-size: 0.95rem;
+    font-weight: 500;
+    cursor: pointer;
+    transition: all 0.2s ease;
+}
+
+.save-squad-btn:hover {
+    background: var(--light-green);
+}
+
+.save-squad-btn:disabled {
+    background: #ccc;
+    cursor: not-allowed;
+}
+
+.save-squad-btn.saved {
+    background: var(--success-green);
+}
+
+@media (max-width: 1024px) {
+    .players-grid-container {
+        grid-template-columns: 1fr;
+        gap: 15px;
+    }
+    
+    .match-meta {
+        flex-direction: column;
+        gap: 10px;
+    }
+    
+    .squad-stats {
+        margin-top: 15px;
+    }
+}
+
+/* Match Info Styling */
+.match-info {
+    background: #f8f9fa;
+    padding: 20px;
+    border-radius: 8px;
+    margin-bottom: 30px;
+}
+
+.info-row {
+    display: flex;
+    margin-bottom: 12px;
+    border-bottom: 1px solid #eee;
+    padding-bottom: 8px;
+}
+
+.info-row:last-child {
+    margin-bottom: 0;
+    border-bottom: none;
+}
+
+.info-label {
+    font-weight: 600;
+    color: var(--team-red);
+    width: 100px;
+}
+
+.info-value {
+    color: #333;
+    flex: 1;
+}
+
+/* Availability Section */
+.availability-section {
+    position: relative;
+}
+
+.availability-section h4 {
+    color: var(--team-yellow);
+    font-size: 1.4rem;
+    font-weight: 600;
+    text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.7);
+    margin-bottom: 20px;
+    letter-spacing: 0.5px;
+    background-color: rgba(0, 0, 0, 0.2);
+    padding: 8px 12px;
+    border-radius: 6px;
+    display: inline-block;
+}
+
+.availability-container {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+}
+
+.availability-column {
+    flex: 1;
+}
+
+.available-players, .unavailable-players {
+    padding: 15px;
+    border-radius: 8px;
+    background: white;
+}
+
+.available-players {
+    border: 2px solid var(--team-green);
+}
+
+.unavailable-players {
+    border: 2px solid var(--team-red);
+}
+
+.availability-section h5 {
+    color: var(--team-red);
+    margin-bottom: 10px;
+    font-size: 1.1rem;
+}
+
+.player-list {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+}
+
+.player-item {
+    padding: 8px 12px;
+    border-bottom: 1px solid #eee;
+    color: #333;
+}
+
+.player-item:last-child {
+    border-bottom: none;
+}
+
+/* Selected Squad Styles */
+.selected-squad h5 {
+    color: #DAA520;
+    font-size: 1.2rem;
+    font-weight: 600;
+    margin-bottom: 15px;
+    padding-bottom: 8px;
+    border-bottom: 2px solid rgba(218, 165, 32, 0.1);
+}
+
+/* Clickable available players */
+.player-item.clickable {
+    cursor: pointer;
+    transition: background-color 0.2s;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.player-item.clickable:hover {
+    background-color: rgba(43, 75, 43, 0.1);
+}
+
+/* Selected state for available players */
+.player-item.selected {
+    background-color: rgba(43, 75, 43, 0.15);
+}
+
+/* Reset any flex settings that might be overriding */
+.available-players,
+.unavailable-players {
+    height: 100%;
+    width: 100%;
+}
+
+/* Remove any conflicting flex-direction properties */
+@media screen and (min-width: 768px) {
+    .availability-container {
+        flex-direction: row !important;
+    }
+}
+
+/* Container hover effects */
+.unavailable-players:hover,
+.available-players:hover {
+    box-shadow: 0 6px 12px rgba(0, 0, 0, 0.08);
+    transform: translateY(-2px);
+}
+
+/* Ensure the hover effect applies to the new container */
+.selected-squad:hover {
+    box-shadow: 0 6px 12px rgba(0, 0, 0, 0.08);
+    transform: translateY(-2px);
+}
+
+/* First two columns */
+.availability-column:nth-child(1),
+.availability-column:nth-child(2) {
+    flex: 0 0 35%;
+}
+
+/* Selected squad column */
+.availability-column:nth-child(3) {
+    flex: 0 0 22%;
+    margin-left: auto;
+    margin-right: 20px;
+}
+
+.save-button-container {
+    margin-top: 20px;
+    text-align: right;
+    padding: 10px 0;
+    border-top: 1px solid rgba(0, 0, 0, 0.1);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.last-updated {
+    font-size: 0.9rem;
+    color: #666;
+    font-style: italic;
+}
+
+.save-squad-btn {
+    background-color: var(--team-green);
+    color: white;
+    border: 2px solid var(--team-yellow);
+    padding: 10px 20px;
+    border-radius: 8px;
+    font-weight: 500;
+    transition: all 0.3s ease;
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+    min-width: 180px;
+}
+
+.save-squad-btn:disabled {
+    background-color: var(--team-gray);
+    border-color: #999;
+    cursor: not-allowed;
+    transform: none;
+}
+
+/* Player Management Section */
+.player-management-section {
+    background: white;
+    padding: 30px;
+    border-radius: 15px;
+    box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+}
+
+.section-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    margin-bottom: 30px;
+    flex-wrap: wrap;
+    gap: 20px;
+}
+
+.header-content h3 {
+    color: var(--team-green);
+    margin: 0 0 15px 0;
+    font-size: 1.8rem;
+    font-weight: 600;
+}
+
+.player-stats {
+    display: flex;
+    gap: 20px;
+}
+
+.stat-item {
+    background: #f8f9fa;
+    padding: 10px 20px;
+    border-radius: 8px;
+    text-align: center;
+    min-width: 120px;
+}
+
+.stat-label {
+    display: block;
+    color: #666;
+    font-size: 0.9rem;
+    margin-bottom: 5px;
+}
+
+.stat-value {
+    display: block;
+    color: var(--team-green);
+    font-size: 1.5rem;
+    font-weight: 600;
+}
+
+.header-actions {
+    display: flex;
+    gap: 15px;
+    align-items: center;
+}
+
+.search-box {
+    position: relative;
+}
+
+.search-box input {
+    padding: 10px 15px;
+    padding-left: 40px;
+    border: 1px solid #ddd;
+    border-radius: 8px;
+    width: 250px;
+    font-size: 0.9rem;
+}
+
+.search-icon {
+    position: absolute;
+    left: 12px;
+    top: 50%;
+    transform: translateY(-50%);
+    color: #666;
+}
+
+.refresh-btn {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 10px 20px;
+    border: none;
+    border-radius: 8px;
+    background: var(--team-green);
+    color: white;
+    cursor: pointer;
+    transition: all 0.3s ease;
+}
+
+.refresh-btn:hover {
+    background: #1a3327;
+}
+
+.refresh-btn.refreshing .refresh-icon {
+    animation: spin 1s linear infinite;
+}
+
+@keyframes spin {
+    100% { transform: rotate(360deg); }
+}
+
+.tab-navigation {
+    display: flex;
+    gap: 10px;
+    margin-bottom: 20px;
+    border-bottom: 2px solid #eee;
+    padding-bottom: 10px;
+}
+
+.tab-btn {
+    padding: 10px 20px;
+    border: none;
+    background: none;
+    color: #666;
+    cursor: pointer;
+    font-size: 1rem;
+    position: relative;
+    transition: all 0.3s ease;
+}
+
+.tab-btn.active {
+    color: var(--team-green);
+    font-weight: 600;
+}
+
+.tab-btn.active::after {
+    content: '';
+    position: absolute;
+    bottom: -12px;
+    left: 0;
+    width: 100%;
+    height: 3px;
+    background: var(--team-green);
+    border-radius: 3px 3px 0 0;
+}
+
+.count-badge {
+    display: inline-block;
+    background: #eee;
+    color: #666;
+    padding: 2px 8px;
+    border-radius: 12px;
+    font-size: 0.8rem;
+    margin-left: 8px;
+}
+
+.tab-content {
+    display: none;
+}
+
+.tab-content.active {
+    display: block;
+}
+
+.players-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+    gap: 20px;
+    padding: 20px 0;
+}
+
+.player-card {
+    background: white;
+    border-radius: 12px;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+    overflow: hidden;
+    transition: all 0.3s ease;
+}
+
+.player-card:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+}
+
+.player-card.pending {
+    border-left: 4px solid var(--team-yellow);
+}
+
+.player-card.active {
+    border-left: 4px solid #28a745;
+}
+
+.card-header {
+    padding: 15px;
+    background: #f8f9fa;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.player-name {
+    margin: 0;
+    color: #2c3e50;
+    font-size: 1.2rem;
+}
+
+.status-badge {
+    padding: 4px 12px;
+    border-radius: 12px;
+    font-size: 0.8rem;
+    font-weight: 500;
+}
+
+.status-badge.pending {
+    background: rgba(255, 193, 7, 0.2);
+    color: #856404;
+}
+
+.status-badge.active {
+    background: rgba(40, 167, 69, 0.2);
+    color: #155724;
+}
+
+.player-info {
+    padding: 15px;
+}
+
+.info-item {
+    margin-bottom: 10px;
+    display: flex;
+    align-items: center;
+}
+
+.info-item:last-child {
+    margin-bottom: 0;
+}
+
+.info-item .label {
+    color: #666;
+    width: 80px;
+    font-size: 0.9rem;
+}
+
+.info-item .value {
+    color: #2c3e50;
+    flex: 1;
+}
+
+.info-item.role .value {
+    font-weight: 500;
+    color: var(--team-green);
+}
+
+.info-item a.value {
+    color: #3498db;
+    text-decoration: none;
+}
+
+.info-item a.value:hover {
+    text-decoration: underline;
+}
+
+.card-actions {
+    padding: 15px;
+    background: #f8f9fa;
+    display: flex;
+    gap: 10px;
+    justify-content: flex-end;
+}
+
+.card-actions button {
+    padding: 8px 16px;
+    border: none;
+    border-radius: 6px;
+    font-size: 0.9rem;
+    cursor: pointer;
+    transition: all 0.3s ease;
+}
+
+.btn-activate {
+    background: #28a745;
+    color: white;
+}
+
+.btn-activate:hover {
+    background: #218838;
+}
+
+.btn-deactivate {
+    background: #ffc107;
+    color: #000;
+}
+
+.btn-deactivate:hover {
+    background: #e0a800;
+}
+
+.btn-delete {
+    background: #dc3545;
+    color: white;
+}
+
+.btn-delete:hover {
+    background: #c82333;
+}
+
+.no-players {
+    text-align: center;
+    padding: 40px;
+    color: #666;
+    font-style: italic;
+    background: #f8f9fa;
+    border-radius: 8px;
+    grid-column: 1 / -1;
+}
+
+@media (max-width: 768px) {
+    .section-header {
+        flex-direction: column;
+    }
+    
+    .player-stats {
+        flex-wrap: wrap;
+    }
+    
+    .header-actions {
+        width: 100%;
+        flex-direction: column;
+    }
+    
+    .search-box {
+        width: 100%;
+    }
+    
+    .search-box input {
+        width: 100%;
+    }
+    
+    .players-grid {
+        grid-template-columns: 1fr;
+    }
+}
+
+/* Season Management Section */
+.season-management-section {
+    margin-bottom: 40px;
+}
+
+.seasons-list {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+}
+
+.season-card {
+    background: white;
+    border-radius: var(--border-radius);
+    padding: 25px;
+    box-shadow: var(--box-shadow);
+    cursor: pointer;
+    transition: all 0.3s ease;
+    border-left: 4px solid transparent;
+}
+
+.season-card:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 6px 15px rgba(0, 0, 0, 0.15);
+}
+
+.season-card.active {
+    border-left-color: var(--success-green);
+}
+
+.season-card.past {
+    border-left-color: var(--team-gray);
+}
+
+.season-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+}
+
+.season-info {
+    flex: 1;
+}
+
+.season-info h4 {
+    color: var(--team-green);
+    margin: 10px 0;
+    font-size: 1.4rem;
+}
+
+.status-badge {
+    display: inline-block;
+    padding: 4px 12px;
+    border-radius: 12px;
+    font-size: 0.8rem;
+    font-weight: 500;
+    margin-bottom: 5px;
+}
+
+.status-badge.active {
+    background: rgba(40, 167, 69, 0.1);
+    color: var(--success-green);
+}
+
+.status-badge.completed {
+    background: rgba(108, 117, 125, 0.1);
+    color: #6c757d;
+}
+
+.season-period {
+    color: #666;
+    font-size: 0.9rem;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.season-actions {
+    display: flex;
+    gap: 10px;
+}
+
+.season-stats {
+    display: flex;
+    gap: 20px;
+}
+
+.season-details {
+    display: none;
+    background: #f8f9fa;
+    border-radius: 0 0 var(--border-radius) var(--border-radius);
+    margin-top: -10px;
+    padding: 20px;
+    border: 1px solid #eee;
+    border-top: none;
+}
+
+.season-details.active {
+    display: block;
+}
+
+.fixture-card.past {
+    opacity: 0.8;
+    cursor: default;
+}
+
+.fixture-card.past:hover {
+    transform: none;
+    box-shadow: var(--box-shadow);
+}
+
+@media (max-width: 768px) {
+    .season-header {
+        flex-direction: column;
+        gap: 15px;
+    }
+
+    .season-stats {
+        width: 100%;
+        justify-content: space-around;
+    }
+
+    .season-actions {
+        width: 100%;
+        justify-content: flex-end;
+    }
+}
+
+/* Fixture Management */
+.fixture-management {
+    border-top: 1px solid #eee;
+    padding-top: 25px;
+}
+
+.section-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 20px;
+}
+
+.section-header h4 {
+    color: var(--team-green);
+    margin: 0;
+    font-size: 1.4rem;
+}
+
+.add-fixture-btn {
+    background: var(--team-green);
+    color: white;
+    border: none;
+    padding: 10px 20px;
+    border-radius: 8px;
+    font-weight: 500;
+    transition: all 0.3s ease;
+}
+
+.add-fixture-btn:hover {
+    background: var(--light-green);
+    transform: translateY(-2px);
+}
+
+.fixtures-container {
+    margin-top: 20px;
+}
+
+.fixtures-scroll {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+    gap: 20px;
+    max-height: 500px;
+    overflow-y: auto;
+    padding: 5px;
+}
+
+.fixture-card {
+    background: white;
+    border: 1px solid #eee;
+    border-radius: var(--border-radius);
+    padding: 20px;
+    cursor: pointer;
+    transition: all 0.3s ease;
+}
+
+.fixture-card:hover {
+    transform: translateY(-3px);
+    box-shadow: var(--box-shadow);
+}
+
+.fixture-date {
+    color: var(--team-green);
+    font-weight: 600;
+    margin-bottom: 10px;
+}
+
+.fixture-team {
+    font-size: 1.1rem;
+    margin-bottom: 10px;
+}
+
+.fixture-time, .fixture-location {
+    color: #666;
+    font-size: 0.9rem;
+    margin-top: 5px;
+}
+
+/* Modal Styles */
+.modal {
+    display: none;
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0, 0, 0, 0.5);
+    z-index: 1000;
+    backdrop-filter: blur(5px);
+}
+
+.modal-content {
+    background: white;
+    border-radius: var(--border-radius);
+    padding: 30px;
+    width: 90%;
+    max-width: 500px;
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    box-shadow: 0 10px 25px rgba(0, 0, 0, 0.2);
+}
+
+.modal-content h2 {
+    color: var(--team-green);
+    margin: 0 0 20px 0;
+    font-size: 1.6rem;
+}
+
+.form-group {
+    margin-bottom: 20px;
+}
+
+.form-group label {
+    display: block;
+    color: #444;
+    margin-bottom: 8px;
+    font-weight: 500;
+}
+
+.form-group input {
+    width: 100%;
+    padding: 10px;
+    border: 1px solid #ddd;
+    border-radius: 6px;
+    font-size: 1rem;
+}
+
+.form-group input:focus {
+    outline: none;
+    border-color: var(--team-green);
+    box-shadow: 0 0 0 2px rgba(43, 76, 63, 0.1);
+}
+
+.modal-actions {
+    display: flex;
+    justify-content: flex-end;
+    gap: 15px;
+    margin-top: 25px;
+}
+
+.btn-secondary {
+    background: #6c757d;
+    color: white;
+    border: none;
+    padding: 10px 20px;
+    border-radius: 6px;
+    cursor: pointer;
+    transition: all 0.3s ease;
+}
+
+.btn-primary {
+    background: var(--team-green);
+    color: white;
+    border: none;
+    padding: 10px 20px;
+    border-radius: 6px;
+    cursor: pointer;
+    transition: all 0.3s ease;
+}
+
+.btn-secondary:hover, .btn-primary:hover {
+    transform: translateY(-2px);
+    filter: brightness(110%);
+}
+
+.warning-text {
+    color: var(--danger-red);
+    margin: 20px 0;
+    font-size: 1rem;
+    text-align: center;
+}
+
+/* Responsive Adjustments */
+@media (max-width: 768px) {
+    .season-header {
+        flex-direction: column;
+        gap: 20px;
+        text-align: center;
+    }
+
+    .season-meta {
+        flex-direction: column;
+        gap: 10px;
+    }
+
+    .fixtures-scroll {
+        grid-template-columns: 1fr;
+    }
+
+    .seasons-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .modal-content {
+        width: 95%;
+        padding: 20px;
+    }
+}
+
+/* Read-only Squad View */
+.selected-squad-readonly {
+    background: #f8f9fa;
+    border-radius: 12px;
+    padding: 20px;
+    width: 100%;
+}
+
+.selected-squad-readonly .column-header {
+    margin-bottom: 20px;
+    padding-bottom: 15px;
+    border-bottom: 1px solid #eee;
+}
+
+.selected-squad-readonly .column-header h4 {
+    color: var(--team-green);
+    margin: 0;
+    font-size: 1.2rem;
+    font-weight: 600;
+}
+
+.selected-player-item.readonly {
+    background: white;
+    border: 1px solid #eee;
+    margin-bottom: 10px;
+    padding: 12px 15px;
+    border-radius: 8px;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    transition: all 0.2s ease;
+}
+
+.selected-player-item.readonly:hover {
+    transform: none;
+    box-shadow: none;
+}
+
+.selected-player-item.readonly .player-number {
+    background: var(--team-gray);
+}
+
+.no-squad {
+    text-align: center;
+    padding: 20px;
+    color: #666;
+    font-style: italic;
+    background: white;
+    border-radius: 8px;
+    margin: 10px 0;
+}
+
+/* Month Sections */
+.month-section {
+    background: white;
+    border-radius: 12px;
+    margin-bottom: 20px;
+    overflow: hidden;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.05);
+}
+
+.month-header {
+    background: var(--team-green);
+    padding: 15px 20px;
+    display: flex;
+    align-items: center;
+    cursor: pointer;
+    transition: background-color 0.3s ease;
+}
+
+.month-header:hover {
+    background: var(--light-green);
+}
+
+.month-header h4 {
+    color: var(--team-gold);
+    margin: 0;
+    font-size: 1.2rem;
+    font-weight: 600;
+    flex: 1;
+}
+
+.month-count {
+    color: rgba(255, 255, 255, 0.8);
+    font-size: 0.9rem;
+    margin-right: 15px;
+    padding: 4px 12px;
+    background: rgba(255, 255, 255, 0.1);
+    border-radius: 12px;
+}
+
+.toggle-icon {
+    color: var(--team-gold);
+    font-size: 1rem;
+    transition: transform 0.3s ease;
+}
+
+.month-fixtures {
+    display: none;
+    padding: 20px;
+}
+
+.month-section.active .month-fixtures {
+    display: block;
+}
+
+.month-section.active .toggle-icon {
+    transform: rotate(180deg);
+}
+
+/* Update fixtures container for month grouping */
+.fixtures-container {
+    margin-top: 15px;
+}
+
+/* Keep the scrolling behavior but for month sections */
+.fixtures-scroll {
+    width: 100%;
+    overflow-x: auto;
+    white-space: nowrap;
+    scrollbar-width: thin;
+    scrollbar-color: var(--team-gold) rgba(0, 0, 0, 0.05);
+    padding-bottom: 5px;
+}
+
+/* Responsive adjustments */
+@media (max-width: 768px) {
+    .month-header {
+        padding: 12px 15px;
+    }
+
+    .month-header h4 {
+        font-size: 1.1rem;
+    }
+
+    .month-count {
+        font-size: 0.8rem;
+        padding: 3px 10px;
+    }
+
+    .month-fixtures {
+        padding: 15px;
+    }
+}
+
+/* Month deadline styles */
+.month-deadline-indicator {
+    display: flex;
+    align-items: center;
+    margin-right: 15px;
+}
+
+.deadline-status {
+    font-size: 0.85rem;
+    color: rgba(255, 255, 255, 0.9);
+    padding: 4px 8px;
+    border-radius: 4px;
+    background-color: rgba(255, 255, 255, 0.1);
+}
+
+.deadline-status.deadline-locked {
+    background-color: rgba(220, 53, 69, 0.8);
+    color: white;
+    font-weight: bold;
+}
+
+.deadline-status.deadline-passed {
+    background-color: rgba(220, 53, 69, 0.6);
+    color: white;
+}
+
+.deadline-status.deadline-approaching {
+    background-color: rgba(255, 193, 7, 0.8);
+    color: #212529;
+}
+
+.deadline-status.deadline-open {
+    background-color: rgba(40, 167, 69, 0.7);
+    color: white;
+}
+
+.month-actions {
+    display: flex;
+    align-items: center;
+    margin-right: 10px;
+}
+
+.deadline-btn {
+    background-color: rgba(255, 255, 255, 0.15);
+    color: white;
+    border: 1px solid rgba(255, 255, 255, 0.3);
+    font-size: 0.85rem;
+    padding: 5px 10px;
+    border-radius: 4px;
+    cursor: pointer;
+    transition: all 0.2s ease;
+}
+
+.deadline-btn:hover {
+    background-color: rgba(255, 255, 255, 0.25);
+}
+
+/* Month deadline modal styles */
+.modal-subtitle {
+    margin-bottom: 20px;
+    color: #6c757d;
+}
+
+.deadline-status-container {
+    margin-bottom: 20px;
+}
+
+.current-deadline-info {
+    background-color: #f8f9fa;
+    border-radius: 6px;
+    padding: 12px;
+    margin-bottom: 15px;
+}
+
+.current-deadline-info p {
+    margin: 5px 0;
+}
+
+.status-locked, .status-deadline_passed {
+    color: #dc3545;
+    font-weight: bold;
+}
+
+.status-approaching {
+    color: #fd7e14;
+    font-weight: bold;
+}
+
+.status-open {
+    color: #28a745;
+    font-weight: bold;
+}
+
+.deadline-lock-container {
+    display: flex;
+    align-items: center;
+    margin: 15px 0;
+}
+
+.checkbox-label {
+    display: flex;
+    align-items: center;
+    cursor: pointer;
+}
+
+.checkbox-label input {
+    margin-right: 10px;
+}
+
+.deadline-info {
+    background-color: #e9ecef;
+    padding: 10px;
+    border-radius: 4px;
+    margin: 15px 0;
+    font-size: 0.9rem;
+}
+
+.info-icon {
+    margin-right: 5px;
+}
+
+/* Responsive adjustments for deadline features */
+@media (max-width: 768px) {
+    .month-header {
+        flex-wrap: wrap;
+    }
+    
+    .month-deadline-indicator {
+        order: 3;
+        width: 100%;
+        margin-top: 10px;
+        margin-right: 0;
+    }
+    
+    .month-actions {
+        order: 2;
+    }
+    
+    .deadline-status {
+        font-size: 0.8rem;
+    }
+}

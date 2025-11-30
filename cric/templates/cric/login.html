@@ -1,0 +1,49 @@
+{% extends 'main.html' %}
+{% load static %}
+
+{% block content %}
+<link rel="stylesheet" href="{% static 'css/login.css' %}">
+
+<div class="content-wrapper">
+    <div class="logo-section-top">
+        <img src="{% static 'images/logo.png' %}" alt="Cricket Club Logo">
+    </div>
+
+    <div class="login-container">
+        {% if messages %}
+        <div class="messages-container">
+            {% for message in messages %}
+            <div class="alert alert-{{ message.tags }}">
+                {{ message }}
+            </div>
+            {% endfor %}
+        </div>
+        {% endif %}
+        
+        <div class="login-form-wrapper">
+            <h1 class="login-title">Login</h1>
+            <form method="POST" class="login-form">
+                {% csrf_token %}
+                <div class="form-group">
+                    <label for="email">Email</label>
+                    <input type="email" id="email" name="email" required>
+                    {% if form.email.errors %}
+                        <div class="field-errors">{{ form.email.errors }}</div>
+                    {% endif %}
+                </div>
+                <div class="form-group">
+                    <label for="password">Password</label>
+                    <input type="password" id="password" name="password" required>
+                    {% if form.password.errors %}
+                        <div class="field-errors">{{ form.password.errors }}</div>
+                    {% endif %}
+                </div>
+                <button type="submit" class="login-btn">Login</button>
+                <div class="signup-link">
+                    New player? <a href="{% url 'signup' %}">Sign Up</a>
+                </div>
+            </form>
+        </div>
+    </div>
+</div>
+{% endblock %} 

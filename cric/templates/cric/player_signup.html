@@ -1,0 +1,36 @@
+{% extends 'main.html' %}
+{% load static %}
+
+{% block content %}
+<link rel="stylesheet" href="{% static 'css/signup.css' %}">
+
+<div class="content-wrapper">
+    <div class="logo-section-top">
+        <img src="{% static 'images/logo.png' %}" alt="Cricket Club Logo">
+    </div>
+
+    <div class="signup-container">
+        <div class="signup-form-wrapper">
+            <h1 class="signup-title">Join Our Cricket Club</h1>
+            <form method="POST" class="signup-form">
+                {% csrf_token %}
+                {% for field in form %}
+                    <div class="form-group">
+                        {{ field.label_tag }}
+                        {{ field }}
+                        {% if field.errors %}
+                            <div class="field-errors">
+                                {{ field.errors }}
+                            </div>
+                        {% endif %}
+                    </div>
+                {% endfor %}
+                <button type="submit" class="submit-btn">Register Now</button>
+                <div class="login-link">
+                    Already a player? <a href="{% url 'login' %}">Login</a>
+                </div>
+            </form>
+        </div>
+    </div>
+</div>
+{% endblock %}

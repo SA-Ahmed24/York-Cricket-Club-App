@@ -1,0 +1,234 @@
+{% extends 'main.html' %}
+{% load static %}
+
+{% block content %}
+<link rel="stylesheet" href="{% static 'css/dugout.css' %}">
+{% csrf_token %}
+
+<div class="dugout-container">
+    <!-- Header Section -->
+    <div class="dugout-header">
+        <div class="player-info">
+            <h1>Welcome, {{ request.user.player.name }}</h1>
+            <div class="player-role">{{ request.user.player.player_role }}</div>
+        </div>
+        
+        <!-- Current Season Stats -->
+        <div class="season-stats current">
+            <div class="season-label">Current Season: {{ stats.current_season }}</div>
+            <div class="quick-stats">
+                <div class="stat-item">
+                    <span class="stat-label">Games Played</span>
+                    <span class="stat-value" id="gamesPlayed">{{ stats.games_played }}</span>
+                </div>
+                <div class="stat-item">
+                    <span class="stat-label">Upcoming Games</span>
+                    <span class="stat-value" id="upcomingGames">{{ stats.upcoming_games }}</span>
+                </div>
+            </div>
+        </div>
+
+        <!-- Past Seasons Stats -->
+        {% if stats.past_seasons %}
+        <div class="season-stats past">
+            <div class="season-label">Past Seasons</div>
+            <div class="past-seasons-slider">
+                <div class="past-seasons-list">
+                    {% for season in stats.past_seasons %}
+                    <div class="past-season-item">
+                        <div class="season-header">
+                            <div class="season-name">{{ season.name }}</div>
+                            <div class="season-period">{{ season.period }}</div>
+                        </div>
+                        <div class="season-stats-grid">
+                            <div class="season-stat">
+                                <span class="stat-value">{{ season.games_played }}</span>
+                                <span class="stat-label">Appearances</span>
+                            </div>
+                            <div class="season-stat">
+                                <span class="stat-value">{{ season.total_games }}</span>
+                                <span class="stat-label">Total Fixtures</span>
+                            </div>
+                        </div>
+                    </div>
+                    {% endfor %}
+                </div>
+            </div>
+        </div>
+        {% endif %}
+    </div>
+
+    <!-- Main Content -->
+    <div class="dugout-content">
+        <!-- Fixtures Section -->
+        <div class="fixtures-section">
+            <h3>Upcoming Fixtures</h3>
+            <div id="upcomingFixtures">
+                {% if active_season %}
+                    {% if fixtures %}
+                        {% for month in months_list %}
+                            <div class="month-section">
+                                <div class="month-header" onclick="toggleMonth(this)">
+                                    <h4>{{ month.name }}</h4>
+                                    <span class="month-count">{{ month.fixtures|length }} matches</span>
+                                    {% if month.has_deadline %}
+                                    <div class="month-deadline-info 
+                                        {% if month.is_locked %}deadline-locked{% elif month.is_deadline_passed %}deadline-passed{% elif month.deadline_status == 'approaching' %}deadline-approaching{% else %}deadline-open{% endif %}">
+                                        {% if month.is_locked %}
+                                            <span class="deadline-icon">🔒</span> Month Locked
+                                        {% elif month.is_deadline_passed %}
+                                            <span class="deadline-icon">⏰</span> Deadline Passed
+                                        {% else %}
+                                            <span class="deadline-icon">⏰</span> Deadline: {{ month.deadline_date|date:"d M Y H:i" }}
+                                        {% endif %}
+                                    </div>
+                                    {% endif %}
+                                    <span class="toggle-icon">▼</span>
+                                </div>
+                                <div class="month-fixtures">
+                                    {% for fixture in month.fixtures %}
+                                        <div class="fixture-card {% if fixture.is_next %}next-match{% endif %}" data-fixture-id="{{ fixture.id }}">
+                                            <div class="fixture-header">
+                                                <h4>{{ fixture.match_name }}</h4>
+                                                <span class="fixture-date">{{ fixture.date|date:"D, d M" }}</span>
+                                            </div>
+                                            
+                                            <div class="fixture-details">
+                                                <div class="detail-item">
+                                                    <i class="icon">⏰</i>
+                                                    <span>{{ fixture.time }}</span>
+                                                </div>
+                                                <div class="detail-item">
+                                                    <i class="icon">📍</i>
+                                                    <span>{{ fixture.location }}</span>
+                                                </div>
+                                            </div>
+                                            
+                                            <div class="availability-section">
+                                                <div class="availability-status">
+                                                    Your Status: 
+                                                    <span class="status-badge {% if fixture.player_available %}available{% elif fixture.player_available == False %}unavailable{% else %}pending{% endif %}">
+                                                        {% if fixture.player_available %}
+                                                            Available
+                                                        {% elif fixture.player_available == False %}
+                                                            Not Available
+                                                        {% else %}
+                                                            Pending
+                                                        {% endif %}
+                                                    </span>
+                                                </div>
+                                                
+                                                <div class="availability-actions">
+                                                    {% if fixture.has_deadline and fixture.is_locked %}
+                                                        <div class="deadline-message locked">
+                                                            <span class="deadline-icon">🔒</span> Availability locked by captain
+                                                        </div>
+                                                    {% elif fixture.has_deadline and fixture.is_deadline_passed %}
+                                                        <div class="deadline-message passed">
+                                                            <span class="deadline-icon">⏰</span> Deadline has passed
+                                                        </div>
+                                                    {% else %}
+                                                        <button class="btn-available {% if fixture.player_available %}active{% endif %}" 
+                                                                data-fixture="{{ fixture.id }}"
+                                                                data-action="available">
+                                                            Available
+                                                        </button>
+                                                        <button class="btn-unavailable {% if fixture.player_available == False %}active{% endif %}" 
+                                                                data-fixture="{{ fixture.id }}"
+                                                                data-action="unavailable">
+                                                            Not Available
+                                                        </button>
+                                                        {% if fixture.has_deadline and fixture.deadline_status == 'approaching' %}
+                                                            <div class="deadline-message approaching">
+                                                                Respond by {{ fixture.deadline_date|date:"d M H:i" }}
+                                                            </div>
+                                                        {% endif %}
+                                                    {% endif %}
+                                                </div>
+                                            </div>
+                                            
+                                            {% if fixture.squad_published %}
+                                            <div class="squad-section">
+                                                <h5>Selected Squad</h5>
+                                                <div class="squad-list">
+                                                    {% for player in fixture.squad %}
+                                                        <div class="squad-player {% if player.name == request.user.player.name %}highlight{% endif %}">
+                                                            {{ forloop.counter }}. {{ player.name }}
+                                                        </div>
+                                                    {% endfor %}
+                                                </div>
+                                            </div>
+                                            {% endif %}
+                                        </div>
+                                    {% endfor %}
+                                </div>
+                            </div>
+                        {% endfor %}
+                    {% else %}
+                        <div class="no-fixtures">
+                            <p>No upcoming fixtures scheduled for {{ active_season.name }}</p>
+                        </div>
+                    {% endif %}
+                {% else %}
+                    <div class="no-fixtures">
+                        <p>No active season. The captain will start a new season soon.</p>
+                    </div>
+                {% endif %}
+            </div>
+        </div>
+    </div>
+</div>
+
+<script>
+    document.addEventListener('DOMContentLoaded', function() {
+        // Initialize availability buttons
+        document.querySelectorAll('.availability-actions button').forEach(button => {
+            button.addEventListener('click', function() {
+                const fixtureId = this.dataset.fixture;
+                const isAvailable = this.dataset.action === 'available';
+                toggleAvailability(fixtureId, isAvailable);
+            });
+        });
+
+        // Open the first month section by default
+        const firstMonth = document.querySelector('.month-section');
+        if (firstMonth) {
+            firstMonth.classList.add('active');
+        }
+    });
+
+    function toggleMonth(header) {
+        const monthSection = header.parentElement;
+        monthSection.classList.toggle('active');
+    }
+
+    function toggleAvailability(fixtureId, isAvailable) {
+        const csrfToken = document.querySelector('[name=csrfmiddlewaretoken]').value;
+        
+        fetch(`/toggle-availability/${fixtureId}/`, {
+            method: 'POST',
+            headers: {
+                'Content-Type': 'application/json',
+                'X-CSRFToken': csrfToken
+            },
+            body: JSON.stringify({ is_available: isAvailable })
+        })
+        .then(response => response.json())
+        .then(data => {
+            if (data.status === 'success') {
+                window.location.reload();
+            } else {
+                // Handle deadline errors
+                if (data.message && data.message.includes('locked')) {
+                    alert('This month has been locked by the captain. Availability changes are not allowed.');
+                } else if (data.message && data.message.includes('deadline')) {
+                    alert('The deadline for this month has passed. Availability changes are not allowed.');
+                } else {
+                    alert('Error: ' + data.message);
+                }
+            }
+        })
+        .catch(error => console.error('Error:', error));
+    }
+</script>
+{% endblock %} 

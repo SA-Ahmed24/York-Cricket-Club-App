@@ -1,0 +1,187 @@
+body {
+    background-color: #cc0000;
+    margin: 0;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+}
+
+.content-wrapper {
+    flex: 1;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 100px 20px 20px 20px;
+    position: relative;
+}
+
+.logo-section-top {
+    position: absolute;
+    top: 20px;
+    left: 50%;
+    transform: translateX(-50%);
+    z-index: 10;
+}
+
+.logo-section-top img {
+    max-width: 120px;
+    height: auto;
+}
+
+/* Cricket field-inspired circular design */
+.signup-container {
+    width: 600px;
+    height: 600px;
+    background-color: #2B4C3F;
+    border-radius: 50%;
+    box-shadow: 0 0 30px rgba(0,0,0,0.3);
+    position: relative;
+    border: 10px solid #FFD700;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+}
+
+/* Inner circle effect */
+.signup-form-wrapper {
+    width: 480px;
+    height: 480px;
+    background: #1F3A2E;
+    border-radius: 50%;
+    padding: 25px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    position: relative;
+}
+
+/* Center pitch marking */
+.signup-form-wrapper::before {
+    content: '';
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    width: 70px;
+    height: 240px;
+    background: rgba(255, 215, 0, 0.1);
+    border-radius: 35px;
+    z-index: 0;
+}
+
+.signup-title {
+    color: #FFD700;
+    text-align: center;
+    margin-bottom: 15px;
+    font-size: 1.7em;
+    text-transform: uppercase;
+    width: 80%;
+    position: relative;
+    z-index: 1;
+}
+
+.signup-form {
+    width: 85%;
+    position: relative;
+    z-index: 1;
+    padding: 0 20px;
+    overflow-y: visible;
+}
+
+.form-group {
+    margin-bottom: 10px;
+}
+
+.signup-form label {
+    color: #FFD700;
+    font-weight: bold;
+    display: block;
+    margin-bottom: 4px;
+    font-size: 0.9em;
+}
+
+.signup-form input[type="text"],
+.signup-form input[type="email"],
+.signup-form input[type="password"],
+.signup-form select {
+    width: 100%;
+    padding: 8px;
+    border: 2px solid #1a3327;
+    border-radius: 20px;
+    font-size: 14px;
+    background-color: rgba(255, 255, 255, 0.9);
+    color: #333;
+    transition: all 0.3s ease;
+    margin-top: 2px;
+}
+
+.submit-btn {
+    background-color: #FFD700;
+    color: #2B4C3F;
+    padding: 8px 20px;
+    border: none;
+    border-radius: 20px;
+    font-size: 14px;
+    font-weight: bold;
+    cursor: pointer;
+    width: 60%;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    margin-top: 10px;
+    transition: all 0.3s ease;
+    display: block;
+    margin-left: auto;
+    margin-right: auto;
+}
+
+.submit-btn:hover {
+    background-color: #FFC000;
+    transform: translateY(-2px);
+}
+
+.field-errors {
+    color: #FFD700;
+    font-size: 11px;
+    margin-top: 2px;
+}
+
+.signup-form .helptext {
+    color: #a8a8a8;
+    font-size: 11px;
+    margin-top: 2px;
+    display: block;
+    opacity: 0.8;
+}
+
+/* Boundary crease lines */
+.signup-container::after {
+    content: '';
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    width: 540px;
+    height: 540px;
+    border: 2px dashed rgba(255, 215, 0, 0.2);
+    border-radius: 50%;
+    pointer-events: none;
+}
+
+.login-link {
+    text-align: center;
+    margin-top: 15px;
+    color: #FFD700;
+    font-size: 0.9em;
+}
+
+.login-link a {
+    color: #FFD700;
+    text-decoration: none;
+    font-weight: bold;
+}
+
+.login-link a:hover {
+    text-decoration: underline;
+}
