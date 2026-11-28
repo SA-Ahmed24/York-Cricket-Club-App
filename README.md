@@ -1,185 +1,125 @@
-# York Cricket Club Management System
+<div align="center">
 
-A Django-based web application for managing cricket club operations, including player management, fixture scheduling, squad selection, and player availability tracking.
+# 🏏 York Cricket Club: Team Management App
+
+**A full-stack Django web app that runs a real amateur cricket club: player sign-ups, captain approvals, seasons, fixtures, availability deadlines and squad selection.**
+
+![Python](https://img.shields.io/badge/Python-3.12-3776AB?logo=python&logoColor=white)
+![Django](https://img.shields.io/badge/Django-5.1-092E20?logo=django&logoColor=white)
+![JavaScript](https://img.shields.io/badge/JavaScript-F7DF1E?logo=javascript&logoColor=black)
+![HTML5](https://img.shields.io/badge/HTML5-E34F26?logo=html5&logoColor=white)
+![CSS3](https://img.shields.io/badge/CSS3-1572B6?logo=css3&logoColor=white)
+![SQLite](https://img.shields.io/badge/SQLite-003B57?logo=sqlite&logoColor=white)
+
+<a href="https://github.com/SA-Ahmed24/York-Cricket-Club-App/releases/download/v1.0/York-Cricket-Club-Demo.mp4">
+  <img src="docs/images/demo-thumbnail.jpg" alt="Watch the York Cricket Club app demo" width="760">
+</a>
+
+<sub>▶ Click to watch the full 10:50 walkthrough · <a href="https://github.com/SA-Ahmed24/York-Cricket-Club-App/releases/tag/v1.0">all demo files (incl. full-quality original)</a></sub>
+
+</div>
+
+---
+
+## Why I built it
+
+Organizing a club team over group chats doesn't scale. Every week the captain chases players for availability, tracks who has played how many games, and picks a squad by hand. This app replaces that with one place where **players mark availability** and **captains manage the season**, with deadlines that lock availability so squads can be finalized.
 
 ## Features
 
-- **Player Management**: Player registration, activation/deactivation, and role management
-- **Season Management**: Create and manage cricket seasons with start/end dates
-- **Fixture Management**: Schedule matches with dates, times, and locations
-- **Squad Selection**: Captains can select squads for upcoming fixtures
-- **Player Availability**: Players can mark their availability for fixtures
-- **Monthly Deadlines**: Set deadlines for availability submissions by month
-- **Player Statistics**: Track games played per season for each player
-- **User Authentication**: Secure login/logout system with role-based access
+### 👤 For players: *The Dugout*
+- Self-registration with playing role (batsman, fast bowler, all-rounder, wicket-keeper, spin…)
+- Personal dashboard showing the current season, games played and upcoming fixtures
+- One-click **available / not available** for each fixture, until the month's deadline passes
+- Past-season history with appearances per season
 
-## Tech Stack
+### 🧢 For captains: *Captain's Dashboard*
+- **Approval workflow**: new sign-ups start inactive until the captain activates them
+- **Player management**: search, activate, deactivate or remove players, with live counts (total / active / pending)
+- **Season management**: start a season, end it, and keep per-season player stats
+- **Fixture management**: add matches (opponent, date, time, venue), grouped by month
+- **Monthly availability deadlines**: set a cut-off date/time per month, see its status (approaching / passed), and optionally **lock** the month
+- **Squad selection**: for each fixture, see unavailable / available / selected players side by side and build the squad
 
-- **Backend**: Django 5.1
-- **Database**: SQLite (default, can be configured for PostgreSQL/MySQL)
-- **Frontend**: HTML, CSS, JavaScript
-- **Python**: 3.12+
+## Screenshots
 
-## Prerequisites
+<table>
+  <tr>
+    <td><img src="docs/images/captains-dashboard.jpg" alt="Captain's dashboard"><p align="center"><b>Captain's dashboard</b>: seasons & fixtures by month</p></td>
+    <td><img src="docs/images/squad-selection.jpg" alt="Squad selection"><p align="center"><b>Squad selection</b>: unavailable · available · selected</p></td>
+  </tr>
+  <tr>
+    <td><img src="docs/images/availability-deadline.jpg" alt="Availability deadline"><p align="center"><b>Monthly availability deadline</b> with optional lock</p></td>
+    <td><img src="docs/images/player-dugout.jpg" alt="Player dugout"><p align="center"><b>Player dugout</b>: season stats & upcoming fixtures</p></td>
+  </tr>
+  <tr>
+    <td colspan="2" align="center"><img src="docs/images/register.jpg" alt="Player registration" width="70%"><p align="center"><b>Player registration</b></p></td>
+  </tr>
+</table>
 
-- Python 3.12 or higher
-- pip (Python package manager)
-- Virtual environment (recommended)
+## Architecture
 
-## Installation
-
-1. **Clone the repository**
-   ```bash
-   git clone <your-repo-url>
-   cd cricketApp
-   ```
-
-2. **Create a virtual environment**
-   ```bash
-   python3 -m venv venv
-   ```
-
-3. **Activate the virtual environment**
-   ```bash
-   # On macOS/Linux:
-   source venv/bin/activate
-   
-   # On Windows:
-   venv\Scripts\activate
-   ```
-
-4. **Install dependencies**
-   ```bash
-   pip install -r requirements.txt
-   ```
-
-5. **Set up environment variables**
-   
-   Create a `.env` file in the project root directory:
-   ```bash
-   cp .env.example .env
-   ```
-   
-   Edit `.env` and add your configuration:
-   ```env
-   SECRET_KEY=your-secret-key-here
-   DEBUG=True
-   ALLOWED_HOSTS=localhost,127.0.0.1
-   ```
-   
-   **Important**: Generate a new SECRET_KEY for production. You can generate one using:
-   ```python
-   from django.core.management.utils import get_random_secret_key
-   print(get_random_secret_key())
-   ```
-
-6. **Run migrations**
-   ```bash
-   python manage.py migrate
-   ```
-
-7. **Create a superuser (optional, for admin access)**
-   ```bash
-   python manage.py createsuperuser
-   ```
-
-8. **Run the development server**
-   ```bash
-   python manage.py runserver
-   ```
-
-9. **Access the application**
-   - Main application: http://127.0.0.1:8000/
-   - Admin panel: http://127.0.0.1:8000/admin/
-
-## Project Structure
-
-```
-cricketApp/
-├── cric/                    # Main application
-│   ├── models.py           # Database models
-│   ├── views.py            # View functions
-│   ├── urls.py             # URL routing
-│   ├── forms.py            # Form definitions
-│   ├── admin.py            # Admin configuration
-│   └── templates/          # HTML templates
-├── cricketApp/             # Project settings
-│   ├── settings.py         # Django settings
-│   ├── urls.py             # Root URL configuration
-│   └── wsgi.py             # WSGI configuration
-├── static/                 # Static files (CSS, JS, images)
-├── templates/              # Global templates
-├── db.sqlite3              # SQLite database (not in git)
-├── manage.py              # Django management script
-└── requirements.txt       # Python dependencies
+```mermaid
+erDiagram
+    USER ||--|| PLAYER : "has profile"
+    PLAYERROLE ||--o{ PLAYER : "assigned to"
+    SEASON ||--o{ FIXTURE : contains
+    SEASON ||--o{ PLAYERSEASONSTATS : tracks
+    PLAYER ||--o{ PLAYERSEASONSTATS : "games played"
+    PLAYER ||--o{ PLAYERAVAILABILITY : marks
+    FIXTURE ||--o{ PLAYERAVAILABILITY : "for"
+    FIXTURE ||--o| SQUADSELECTION : "squad (JSON list of players)"
+    SEASON ||--o{ MONTHDEADLINE : "monthly availability cut-offs"
+    USER ||--o{ MONTHDEADLINE : "set by captain"
 ```
 
-## Key Models
+- **Django 5.1** with server-rendered templates, plus **JSON endpoints** called from vanilla JS for snappy, no-reload updates (activation toggles, availability, squad saves, deadlines)
+- Domain logic lives in models: season lifecycle, per-season stats, deadline status (`is_deadline_passed`) and month locking
+- Config through environment variables (`python-dotenv`), with a `.env.example` provided
 
-- **Player**: Stores player information and links to User accounts
-- **PlayerRole**: Defines player roles (e.g., Batsman, Bowler, All-rounder)
-- **Season**: Represents a cricket season with start/end dates
-- **Fixture**: Match information with date, time, and location
-- **PlayerAvailability**: Tracks player availability for fixtures
-- **SquadSelection**: Stores selected squad for each fixture
-- **PlayerSeasonStats**: Tracks player statistics per season
-- **MonthDeadline**: Manages monthly deadlines for availability submissions
+## Run it locally
 
-## Main URLs
-
-- `/signup/` - Player registration
-- `/login/` - User login
-- `/logout/` - User logout
-- `/profile/` - User profile
-- `/captains-panel/` - Captain's management panel
-- `/dugout/` - Player dugout view
-- `/add-fixture/` - Add new fixture
-- `/squad-selection/<fixture_id>/` - Squad selection for fixture
-
-## Development
-
-### Running Migrations
-
-When models change, create and apply migrations:
 ```bash
-python manage.py makemigrations
+git clone https://github.com/SA-Ahmed24/York-Cricket-Club-App.git
+cd York-Cricket-Club-App
+python3 -m venv venv && source venv/bin/activate   # Windows: venv\Scripts\activate
+pip install -r requirements.txt
+cp .env.example .env                                # set SECRET_KEY, DEBUG, ALLOWED_HOSTS
 python manage.py migrate
+python manage.py createsuperuser                    # captain / admin account
+python manage.py runserver
 ```
 
-### Collecting Static Files
+| URL | What's there |
+|---|---|
+| `http://127.0.0.1:8000/signup/` | Player registration |
+| `http://127.0.0.1:8000/dugout/` | Player dashboard |
+| `http://127.0.0.1:8000/captains-panel/` | Captain's dashboard |
+| `http://127.0.0.1:8000/admin/` | Django admin |
 
-For production, collect static files:
-```bash
-python manage.py collectstatic
+<details>
+<summary><b>Project structure</b></summary>
+
+```
+York-Cricket-Club-App/
+├── cric/                    # Main app: models, views, forms, URLs, templates
+│   ├── templates/cric/      # captains_panel, dugout, login, player_signup
+│   └── templatetags/        # custom template filters
+├── cricketApp/              # Project settings & root URLs
+├── static/                  # CSS, JS, images
+├── templates/               # Shared layout & navbar
+├── docs/images/             # README media
+└── requirements.txt
 ```
 
-### Creating a Superuser
+</details>
 
-To access the Django admin panel:
-```bash
-python manage.py createsuperuser
-```
+## Roadmap
 
-## Security Notes
+- Email/SMS reminders before availability deadlines
+- Match results & batting/bowling stats per player
+- Deploy with PostgreSQL
 
-- **Never commit** the `.env` file to version control
-- Use a strong `SECRET_KEY` in production
-- Set `DEBUG=False` in production
-- Configure `ALLOWED_HOSTS` properly for production
-- Use a production-ready database (PostgreSQL recommended) for production deployments
+## Author
 
-## Contributing
-
-1. Fork the repository
-2. Create a feature branch (`git checkout -b feature/amazing-feature`)
-3. Commit your changes (`git commit -m 'Add some amazing feature'`)
-4. Push to the branch (`git push origin feature/amazing-feature`)
-5. Open a Pull Request
-
-## License
-
-This project is for York Cricket Club internal use.
-
-## Support
-
-For issues or questions, please contact the development team or create an issue in the repository.
+**Syed Abdullah Ahmed** · [GitHub @SA-Ahmed24](https://github.com/SA-Ahmed24)
